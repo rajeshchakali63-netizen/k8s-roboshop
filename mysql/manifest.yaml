@@ -5,7 +5,7 @@ metadata:
   namespace: roboshop
 type: Opaque
 data:
-  MYSQL_ROOT_PASSWORD: "Um9ib3Nob3BAMQo="
+  MYSQL_ALLOW_EMPTY_PASSWORD: "eWVzCg=="
 
 ---
 
