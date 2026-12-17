@@ -35,7 +35,7 @@ spec:
       containers:
       - name: mysql
         image: rajudocker45/mysql:1.0.0
-        envfrom:
+        envFrom:
         - secretRef:
             name: mysql
         # resources:
