@@ -1,12 +1,12 @@
-apiVersion: v1
-kind: Secret
-metadata:
-  name: shipping
-  namespace: roboshop
-type: Opaque
-data:
-  DB_USER: "c2hpcHBpbmc="
-  DB_PASSWORD: "Um9ib1Nob3BAMQo=="
+# apiVersion: v1
+# kind: Secret
+# metadata:
+#   name: shipping
+#   namespace: roboshop
+# type: Opaque
+# data:
+#   DB_USER: "c2hpcHBpbmc="
+#   DB_PASSWORD: "Um9ib1Nob3BAMQo=="
 
 ---
 
@@ -53,8 +53,8 @@ spec:
         envFrom:
         - configMapRef:
             name: shipping
-        - secretRef:
-            name: shipping
+        # - secretRef:
+        #     name: shipping
         # resources:
         #   requests:
         #     cpu: "50m"
