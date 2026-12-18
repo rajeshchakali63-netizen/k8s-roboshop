@@ -112,6 +112,7 @@ data:
 
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: frontend
   namespace: roboshop
@@ -119,29 +120,36 @@ metadata:
     project: roboshop
     component: frontend
     tier: frontend
+
 spec:
   replicas: 1
-  selector: 
-    matchLabels: 
+
+  selector:
+    matchLabels:
       project: roboshop
       component: frontend
       tier: frontend
+
   template:
     metadata:
       labels:
         project: roboshop
         component: frontend
         tier: frontend
+
     spec:
       containers:
       - name: frontend
         image: rajudocker45/frontend:1.0.0
+
         ports:
         - name: liveness-port
           containerPort: 80
+
         envFrom:
         - configMapRef:
             name: frontend
+
         resources:
           requests:
             cpu: "50m"
@@ -149,10 +157,12 @@ spec:
           limits:
             cpu: "75m"
             memory: "256Mi"
-          volumeMounts:
-          - name: nginx-config
-            mountPath: /etc/nginx/nginx.conf
-            subPath: nginx.conf
+
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+
       volumes:
       - name: nginx-config
         configMap:
