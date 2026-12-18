@@ -149,6 +149,14 @@ spec:
           limits:
             cpu: "75m"
             memory: "256Mi"
+          volumeMounts:
+          - name: nginx-config
+            mountPath: /etc/nginx/nginx.conf
+            subPath: nginx.conf
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: frontend
 
 ---
 
